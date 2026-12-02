@@ -6,9 +6,8 @@
  * one page gave an opening time half an hour earlier than the platform's.
  * Anything on this site that states one of these facts must read it from here.
  *
- * DATED. FIRST_SCORES and FIRST_RANKED follow from Core rounds having begun on
- * 21 September 2026. Update them (and the leaderboard page) once the first round
- * resolves.
+ * Nothing here is a forecast date: "first scores in late October" outlived its
+ * month (WP6, 2026-12-02). State the rule, not the expected calendar.
  */
 
 /** Rounds open at this time on the evening before each NSE trading session (IST). */
@@ -29,8 +28,10 @@ export const TARGET_SESSIONS = 20;
 /** How long after it opens a round is scored, in plain words. */
 export const SCORED_AFTER = "about 21 trading sessions after it opens";
 
-/** Submission attempts allowed per model per round. */
-export const ATTEMPTS_PER_ROUND = 10;
+/** Uploads allowed per model per rolling hour; a refused upload spends one.
+ *  The platform's MAX_UPLOADS_PER_MODEL_PER_HOUR (ADR 0032 replaced the old
+ *  ten attempts per round). */
+export const UPLOADS_PER_HOUR = 30;
 
 /** Models each contributor may own. */
 export const MAX_MODELS = 3;
@@ -40,12 +41,6 @@ export const LEADERBOARD_MIN_ROUNDS = 20;
 
 /** The first Core round opened on this date. */
 export const FIRST_ROUND_DATE = "21 September 2026";
-
-/** When the first round is expected to be scored. */
-export const FIRST_SCORES = "late October 2026";
-
-/** When the first model is expected to reach LEADERBOARD_MIN_ROUNDS. */
-export const FIRST_RANKED = "late November 2026";
 
 /** Who can see the rankings. */
 export const RANKINGS_VISIBILITY =
