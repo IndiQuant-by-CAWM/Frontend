@@ -46,7 +46,7 @@ export const Route = createFileRoute("/contributors")({
       path: "/contributors",
       title: "Contributors: IndiQuant",
       description:
-        "Build models on anonymised NSE data, get scored on realised returns, and earn weight in the meta-model behind IndiQuant's book. Free to join. For data scientists, ML engineers and quant researchers.",
+        "Build models on NSE data with no tickers shown, get scored on realised returns, and earn weight in the meta-model behind IndiQuant's book. Free to join. For data scientists, ML engineers and quant researchers.",
     }),
   component: ContributorsPage,
 });
@@ -57,7 +57,7 @@ function ContributorsPage() {
       <PageHero
         eyebrow="Contributors"
         title="Your model, scored on what the market does."
-        description={`Submit predictions on anonymised NSE data and build a scored track record. Models with a strong record feed the meta-model behind IndiQuant's book. ${FREE_TO_JOIN}`}
+        description={`Submit predictions on NSE data with no tickers shown and build a scored track record. Models with a strong record feed the meta-model behind IndiQuant's book. ${FREE_TO_JOIN}`}
       >
         <Button
           as="a"

@@ -8,9 +8,7 @@ import { Section } from "@/components/site/Section";
 import { PLATFORM_SIGNIN_URL, PLATFORM_SIGNUP_URL } from "@/lib/platform";
 import { pageHead } from "@/lib/seo";
 import {
-  FIRST_RANKED,
   FIRST_ROUND_DATE,
-  FIRST_SCORES,
   LEADERBOARD_MIN_ROUNDS,
   RANKINGS_VISIBILITY,
   SCORED_AFTER,
@@ -27,16 +25,14 @@ import {
  * and nothing has been scored yet, so the honest thing a public page can do is
  * say when scores exist and where to see them.
  *
- * DATED. The dates come from lib/schedule.ts and follow from Core rounds
- * having begun on 21 September 2026 with a 20-session target. Update them there
- * when the first round resolves.
+ * The facts come from lib/schedule.ts; none is a forecast date (WP6).
  */
 export const Route = createFileRoute("/leaderboard")({
   head: () =>
     pageHead({
       path: "/leaderboard",
       title: "Rankings: IndiQuant",
-      description: `IndiQuant ranks models on realised market outcomes. Core rounds began ${FIRST_ROUND_DATE}. First scores land in ${FIRST_SCORES}, and the first ranked models around ${FIRST_RANKED}.`,
+      description: `IndiQuant ranks models on realised market outcomes. Core rounds began ${FIRST_ROUND_DATE}. Each round is scored ${SCORED_AFTER}, and a model is ranked after ${LEADERBOARD_MIN_ROUNDS} resolved rounds.`,
     }),
   component: RankingsPage,
 });
@@ -45,8 +41,8 @@ const facts = [
   { label: "First Core round", value: FIRST_ROUND_DATE },
   { label: "Cadence", value: "One round per NSE session" },
   { label: "Target", value: `${TARGET_SESSIONS}-session forward return` },
-  { label: "First scores", value: `Expected ${FIRST_SCORES}` },
-  { label: "First ranked models", value: `Around ${FIRST_RANKED}` },
+  { label: "Scored", value: SCORED_AFTER },
+  { label: "Ranked after", value: `${LEADERBOARD_MIN_ROUNDS} resolved rounds` },
 ];
 
 function RankingsPage() {
@@ -55,7 +51,7 @@ function RankingsPage() {
       <PageHero
         eyebrow="Rankings"
         title="Earned on outcomes, not backtests."
-        description={`No round has resolved yet. Each Core round is scored ${SCORED_AFTER}, on what the market actually did.`}
+        description={`Each Core round is scored ${SCORED_AFTER}, on what the market actually did.`}
       />
       <Section className="pt-14 md:pt-20">
         <Container>

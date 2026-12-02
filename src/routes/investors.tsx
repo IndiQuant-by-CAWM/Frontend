@@ -131,7 +131,7 @@ function InvestorsPage() {
             <div className="space-y-5 text-[17px] leading-[1.7] text-white/75 md:col-span-7 md:col-start-6">
               <p>
                 Good equity signals are scarce, and they fade. A single research team tends to find
-                the same kind of signal over and over. We hand anonymised NSE data to a wide pool of
+                the same kind of signal over and over. We hand NSE data with no tickers shown to a wide pool of
                 independent researchers, score what they send back against realised returns, and
                 keep what holds up out of sample.
               </p>

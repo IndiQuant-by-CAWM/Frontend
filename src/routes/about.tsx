@@ -49,7 +49,7 @@ function AboutPage() {
       <PageHero
         eyebrow="About IndiQuant"
         title="A hedge fund built on measured research."
-        description="IndiQuant is building a quantitative hedge fund for Indian equities. Its signals come from independent researchers working on anonymised NSE data, and every one of them is scored the same way, on what the market did next."
+        description="IndiQuant is building a quantitative hedge fund for Indian equities. Its signals come from independent researchers working on NSE data with no tickers shown, and every one of them is scored the same way, on what the market did next."
       >
         <Button
           as="a"
@@ -163,7 +163,7 @@ function Philosophy() {
 /* ---------- APPROACH ---------- */
 function Approach() {
   const flow = [
-    { icon: Database, t: "Data", d: `Anonymised NSE features, published by ${ROUND_OPENS_IST}.` },
+    { icon: Database, t: "Data", d: `NSE features under stable aliases, no tickers, published by ${ROUND_OPENS_IST}.` },
     {
       icon: Brain,
       t: "Models",
@@ -283,7 +283,7 @@ function Principles() {
     {
       icon: Lock,
       t: "Separation",
-      d: "Contributors see anonymised data. Stock-level signals stay inside the execution environment.",
+      d: "Contributors see aliased data, never tickers. Stock-level signals stay inside the execution environment.",
     },
     {
       icon: Crosshair,
