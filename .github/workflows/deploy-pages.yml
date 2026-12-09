@@ -34,6 +34,10 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      # TEMPORARY: planned 1-hour downtime, 2026-12-09. Reverted by the next commit.
+      - name: Empty the site
+        run: rm -rf dist/client && mkdir -p dist/client && touch dist/client/down.txt
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
