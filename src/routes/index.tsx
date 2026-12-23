@@ -6,10 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageHead } from "@/lib/seo";
 import { LIVE_CAPITAL_TIMING } from "@/lib/fund";
 import {
-  ATTEMPTS_PER_ROUND,
-  FIRST_RANKED,
   FIRST_ROUND_DATE,
-  FIRST_SCORES,
   FREE_TO_JOIN,
   GRANTS_PLANNED,
   GRANTS_STATUS,
@@ -18,6 +15,7 @@ import {
   ROUND_CLOSES_IST,
   ROUND_HOURS_IST,
   SCORED_AFTER,
+  UPLOADS_PER_HOUR,
   TARGET_SESSIONS,
 } from "@/lib/schedule";
 import { Navbar } from "@/components/site/Navbar";
@@ -36,7 +34,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: "IndiQuant: a hedge fund in the making for Indian equities",
       description:
-        "IndiQuant is building a quantitative hedge fund for Indian equities. Independent researchers model anonymised NSE data, and a trust-weighted meta-model combines their signals into one risk-managed book.",
+        "IndiQuant is building a quantitative hedge fund for Indian equities. Independent researchers model NSE data with no tickers shown, and a trust-weighted meta-model combines their signals into one risk-managed book.",
     }),
   component: Home,
 });
@@ -106,7 +104,7 @@ const platformSteps = [
   {
     k: "01",
     t: "Download the dataset",
-    d: "Anonymised, cross-sectional market data. No tickers, no company names. Only features and a target.",
+    d: "Cross-sectional market data under stable aliases. No tickers, no company names. Only features and a target.",
   },
   {
     k: "02",
@@ -122,13 +120,13 @@ const platformSteps = [
 
 const stacks = [
   {
-    t: "Anonymised data",
+    t: "No tickers shown",
     d: "Contributors get features and a target. No tickers, no company names.",
     Icon: EyeOff,
   },
   {
     t: "Contributor models",
-    d: `Up to ${MAX_MODELS} models each, any method, ${ATTEMPTS_PER_ROUND} submission attempts per round.`,
+    d: `Up to ${MAX_MODELS} models each, any method, ${UPLOADS_PER_HOUR} uploads per model per hour.`,
     Icon: Boxes,
   },
   {
@@ -179,7 +177,7 @@ function Home() {
               <div>
                 <p className="max-w-[52ch] text-[17px] leading-[1.6] text-white/75 sm:text-[19px]">
                   IndiQuant is a hedge fund in the making, trading Indian equities. Independent
-                  researchers build models on anonymised NSE data. We score every submission against
+                  researchers build models on NSE data with no tickers shown. We score every submission against
                   what the market did, weight the models that hold up by their record, and trade the
                   combined signal as one risk-managed book.
                 </p>
@@ -421,7 +419,7 @@ function Home() {
                 </h2>
               </div>
               <p className="font-mono text-[12px] tracking-[0.14em] text-white/70 uppercase">
-                First scores expected {FIRST_SCORES}
+                Scored {SCORED_AFTER}
               </p>
             </div>
 
@@ -436,9 +434,8 @@ function Home() {
               </div>
               <div className="flex flex-col gap-6 px-6 py-8 sm:px-7 md:flex-row md:items-center md:justify-between">
                 <p className="max-w-[60ch] text-[16px] leading-[1.7] text-white/75">
-                  No model is ranked yet. Rounds began on {FIRST_ROUND_DATE} and each is scored{" "}
-                  {SCORED_AFTER}; a model joins the board after {LEADERBOARD_MIN_ROUNDS} resolved
-                  rounds, so the first ranked rows arrive around {FIRST_RANKED}.
+                  Rounds began on {FIRST_ROUND_DATE} and each is scored {SCORED_AFTER}; a model
+                  joins the board after {LEADERBOARD_MIN_ROUNDS} resolved rounds.
                 </p>
                 <Button
                   as="a"
@@ -462,7 +459,7 @@ function Home() {
               <div className="lg:col-span-6">
                 <Eyebrow>The stack</Eyebrow>
                 <h2 className="display-tight mt-6.5 text-[clamp(38px,4.6vw,68px)]">
-                  From anonymised data to a risk-managed book.
+                  From aliased data to a risk-managed book.
                 </h2>
               </div>
               <p className="text-[17px] leading-[1.7] text-white/70 lg:col-span-5">

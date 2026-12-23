@@ -8,9 +8,7 @@ import { LIVE_CAPITAL_TIMING } from "@/lib/fund";
 import { pageHead } from "@/lib/seo";
 import {
   CONTRIBUTOR_AGREEMENT,
-  FIRST_RANKED,
   FIRST_ROUND_DATE,
-  FIRST_SCORES,
   GRANTS_PLANNED,
   GRANTS_STATUS,
   LEADERBOARD_MIN_ROUNDS,
@@ -44,7 +42,7 @@ const groups: { title: string; items: { q: string; a: ReactNode }[] }[] = [
     items: [
       {
         q: "What is IndiQuant?",
-        a: "IndiQuant is a quantitative hedge fund in the making, focused on Indian equities. Independent contributors build models on anonymised NSE data. Each submission is scored on realised returns, and a trust-weighted meta-model combines the signals that hold up into one risk-managed book.",
+        a: "IndiQuant is a quantitative hedge fund in the making, focused on Indian equities. Independent contributors build models on NSE data with no tickers shown. Each submission is scored on realised returns, and a trust-weighted meta-model combines the signals that hold up into one risk-managed book.",
       },
       {
         q: "Is IndiQuant trading real money yet?",
@@ -90,11 +88,11 @@ const groups: { title: string; items: { q: string; a: ReactNode }[] }[] = [
     items: [
       {
         q: "How is my work evaluated?",
-        a: `Each Core round is scored ${SCORED_AFTER}, on realised out-of-sample outcomes. The rules are published on the platform and are the same for everyone. Core rounds began on ${FIRST_ROUND_DATE}, so the first scores land in ${FIRST_SCORES}.`,
+        a: `Each Core round is scored ${SCORED_AFTER}, on realised out-of-sample outcomes. The rules are published on the platform and are the same for everyone. Core rounds began on ${FIRST_ROUND_DATE}.`,
       },
       {
         q: "Who can see the rankings?",
-        a: `${RANKINGS_VISIBILITY} A model joins the leaderboard after ${LEADERBOARD_MIN_ROUNDS} resolved rounds, so the first ranked rows are expected around ${FIRST_RANKED}.`,
+        a: `${RANKINGS_VISIBILITY} A model joins the leaderboard after ${LEADERBOARD_MIN_ROUNDS} resolved rounds.`,
       },
       {
         q: "Are there research grants?",
