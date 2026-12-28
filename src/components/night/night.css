@@ -3474,24 +3474,15 @@ html body {
   height: 100%;
 }
 .q .wf,
-.q .wf > i,
 .q .w1 {
   position: absolute;
   inset: 0;
 }
-.q .wf {
-  isolation: auto;
-}
-.q .w0 {
-  background: #dce9e2;
-  mix-blend-mode: lighten;
-}
 .q .w1 {
   display: flex;
   align-items: center;
-  background: #000;
-  color: #fff;
-  mix-blend-mode: multiply;
+  background: #030d0a;
+  color: #dce9e2;
 }
 .q .w1 .in {
   width: 100%;
@@ -3503,10 +3494,6 @@ html body {
   line-height: 1.02;
   letter-spacing: -0.045em;
   white-space: nowrap;
-}
-.q .w2 {
-  background: #030d0a;
-  mix-blend-mode: lighten;
 }
 .q .w3 {
   position: absolute;
