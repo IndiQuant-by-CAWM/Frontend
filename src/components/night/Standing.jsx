@@ -695,7 +695,7 @@ export class Standing extends Component {
     this.b.onfocusin = null;
     this.b.addEventListener("focusin", (e) => {
       const late = this.f2.contains(e.target);
-      if (e.target.matches(":focus-visible") && late !== this.p > 0.6) {
+      if (e.target.matches(":focus-visible") && late !== this.p > 0.75) {
         const A = this.s.getBoundingClientRect();
         scrollTo({
           top: A.top + scrollY + (late ? A.height - innerHeight - 4 : 0),
@@ -759,9 +759,9 @@ export class Standing extends Component {
     const p = this.p,
       w = B.width,
       h = B.height,
-      open = clamp((p - 0.1) / 0.42),
-      pull = clamp((p - 0.54) / 0.3),
-      late = ease(clamp((p - 0.78) / 0.1));
+      open = clamp((p - 0.07) / 0.56),
+      pull = clamp((p - 0.65) / 0.21),
+      late = ease(clamp((p - 0.82) / 0.08));
     this.silk(w, h, pull);
     // with motion on, the sheet goes only once the letter has filled the screen and none of it is in sight
     this.cut(calm ? 0 : open, 1 - clamp(open * 4), w, h);
@@ -793,7 +793,7 @@ export class Standing extends Component {
     this.drawn = key;
     const g = c.getContext("2d"),
       { x, y, dx, dy, full, font, glyphs } = this.eye,
-      k = Math.exp(Math.log(full) * open * open * (1.5 - 0.5 * open)),
+      k = Math.exp(Math.log(full) * ease(open)),
       m = ease(clamp(open / 0.6)),
       words = () => glyphs.forEach(([ch, gx, gy]) => g.fillText(ch, gx, gy));
     g.setTransform(1, 0, 0, 1, 0, 0);
