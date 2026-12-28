@@ -21,6 +21,9 @@ export const PLATFORM_SIGNUP_URL = `${PLATFORM_URL}/register`;
 /** Where an existing contributor signs in. */
 export const PLATFORM_SIGNIN_URL = `${PLATFORM_URL}/login`;
 
+/** Where a locked-out contributor resets a password. */
+export const PLATFORM_RESET_URL = `${PLATFORM_URL}/forgot-password`;
+
 /**
  * The platform's legal pages, in force as version 1. They live on the platform
  * because that is the service they govern; this site links to them rather than

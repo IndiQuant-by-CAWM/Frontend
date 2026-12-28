@@ -14,9 +14,9 @@ export const SITE_URL = "https://indiquantresearch.in";
 export const SITE_NAME = "IndiQuant";
 
 /** Bump the query when the card changes, so preview caches refetch it. */
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg?v=4`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg?v=5`;
 export const OG_IMAGE_ALT =
-  "IndiQuant, a hedge fund in the making: crowdsourced signals on Indian equities.";
+  "IndiQuant: one signal from many independent models of Indian equities.";
 
 /** "/" -> "https://indiquantresearch.in/", "/about" -> ".../about/". */
 export function absoluteUrl(path: string): string {
