@@ -13,6 +13,7 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as InvestorsRouteImport } from './routes/investors'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContributorsRouteImport } from './routes/contributors'
@@ -41,6 +42,11 @@ const LeaderboardRoute = LeaderboardRouteImport.update({
 const InvestorsRoute = InvestorsRouteImport.update({
   id: '/investors',
   path: '/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/contributors': typeof ContributorsRoute
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/contributors': typeof ContributorsRoute
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/contributors': typeof ContributorsRoute
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/contributors'
     | '/faq'
     | '/forgot-password'
+    | '/how-it-works'
     | '/investors'
     | '/leaderboard'
     | '/sign-in'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/contributors'
     | '/faq'
     | '/forgot-password'
+    | '/how-it-works'
     | '/investors'
     | '/leaderboard'
     | '/sign-in'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/contributors'
     | '/faq'
     | '/forgot-password'
+    | '/how-it-works'
     | '/investors'
     | '/leaderboard'
     | '/sign-in'
@@ -191,6 +203,7 @@ export interface RootRouteChildren {
   ContributorsRoute: typeof ContributorsRoute
   FaqRoute: typeof FaqRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   InvestorsRoute: typeof InvestorsRoute
   LeaderboardRoute: typeof LeaderboardRoute
   SignInRoute: typeof SignInRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/investors'
       fullPath: '/investors'
       preLoaderRoute: typeof InvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -303,6 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContributorsRoute: ContributorsRoute,
   FaqRoute: FaqRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  HowItWorksRoute: HowItWorksRoute,
   InvestorsRoute: InvestorsRoute,
   LeaderboardRoute: LeaderboardRoute,
   SignInRoute: SignInRoute,

@@ -6,12 +6,9 @@
  * hardcoded URL in each is how three of them end up pointing somewhere slightly
  * different.
  *
- * This marketing site has its own /sign-up and /sign-in pages, and in production
- * they do not work: the Pages workflow sets no VITE_AUTH_BASE, so the bundle
- * ships with the localhost fallback baked in and every visitor's browser calls
- * its own machine. Rather than wire this site up to the API as a second
- * front door, onboarding is sent to the platform, which is the application that
- * actually owns accounts, datasets and submissions.
+ * This site has no accounts of its own. Its old /sign-up, /sign-in and
+ * /forgot-password addresses only forward to the platform, which owns accounts,
+ * datasets and submissions.
  */
 export const PLATFORM_URL = "https://platform.indiquantresearch.in";
 
@@ -20,6 +17,9 @@ export const PLATFORM_SIGNUP_URL = `${PLATFORM_URL}/register`;
 
 /** Where an existing contributor signs in. */
 export const PLATFORM_SIGNIN_URL = `${PLATFORM_URL}/login`;
+
+/** Where a locked-out contributor resets a password. */
+export const PLATFORM_RESET_URL = `${PLATFORM_URL}/forgot-password`;
 
 /**
  * The platform's legal pages, in force as version 1. They live on the platform

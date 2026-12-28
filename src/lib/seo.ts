@@ -14,9 +14,9 @@ export const SITE_URL = "https://indiquantresearch.in";
 export const SITE_NAME = "IndiQuant";
 
 /** Bump the query when the card changes, so preview caches refetch it. */
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg?v=4`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg?v=5`;
 export const OG_IMAGE_ALT =
-  "IndiQuant, a hedge fund in the making: crowdsourced signals on Indian equities.";
+  "IndiQuant: one signal from many independent models of Indian equities.";
 
 /** "/" -> "https://indiquantresearch.in/", "/about" -> ".../about/". */
 export function absoluteUrl(path: string): string {
@@ -26,11 +26,14 @@ export function absoluteUrl(path: string): string {
 
 export function pageHead({
   path,
+  name,
   title,
   description,
   noindex = false,
 }: {
   path: string;
+  /** The page's name in the breadcrumb trail search engines show. Omit on the home page. */
+  name?: string;
   title: string;
   description: string;
   noindex?: boolean;
@@ -48,5 +51,17 @@ export function pageHead({
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
   );
-  return { meta, links: [{ rel: "canonical", href: url }] };
+  const crumbs = name && {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
+  };
+  return {
+    meta,
+    links: [{ rel: "canonical", href: url }],
+    scripts: crumbs ? [{ type: "application/ld+json", children: JSON.stringify(crumbs) }] : [],
+  };
 }
