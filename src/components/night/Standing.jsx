@@ -763,12 +763,9 @@ export class Standing extends Component {
       pull = clamp((p - 0.54) / 0.3),
       late = ease(clamp((p - 0.78) / 0.1));
     this.silk(w, h, pull);
-    this.enter(calm ? 0 : open, w, h); // with motion on, the black sheet is lifted only once the letter has filled the screen and none of it is in sight
-    const lift = ease(calm ? open : open < 1 ? 0 : 1),
-      g = Math.round(255 * lift);
-    this.wb.style.background = "rgb(" + g + "," + g + "," + g + ")";
-    this.ed.style.opacity = 1 - lift;
-    this.tn.style.opacity = 1 - clamp(open * 1.3);
+    // with motion on, the sheet goes only once the letter has filled the screen and none of it is in sight
+    this.cut(calm ? 0 : open, 1 - clamp(open * 1.3), w, h);
+    this.ct.style.opacity = 1 - ease(calm ? open : open < 1 ? 0 : 1);
     this.f1.style.opacity = 1 - clamp(open * 4);
     this.f1.style.pointerEvents = open < 0.2 ? "auto" : "none";
     this.f2.style.opacity = late;
@@ -776,56 +773,86 @@ export class Standing extends Component {
     this.point(w, h, B, late);
     if (!calm || this.film.dead) this.raf = requestAnimationFrame(this.tick);
   };
-  // go in through the last l of skill. Its stem moves to the middle and grows until it is wider and taller than the screen, so the letter itself becomes the view
-  enter(open, w, h) {
-    const el = this.w;
-    if (!open) {
-      if (el.style.transform) el.style.transform = "";
-      return;
+  // The dark sheet with the words cut out of it. Cut with plain alpha, not CSS blend modes: where a browser
+  // does not blend over a WebGL canvas, the words stay solid white.
+  // The zoom goes in through the last l of skill: its stem moves to the middle and grows until it is wider
+  // and taller than the screen, so the letter itself becomes the view.
+  cut(open, tint, w, h) {
+    const c = this.ct,
+      D = Math.min(devicePixelRatio || 1, 2),
+      size = [w, h, D, document.fonts.status].join();
+    if (this.size !== size) {
+      this.size = size;
+      this.drawn = "";
+      this.measure(w, h);
+      c.width = Math.round(w * D);
+      c.height = Math.round(h * D);
     }
-    if (this.wide !== w + "x" + h) {
-      el.style.transform = "";
-      const g = document.createElement("canvas").getContext("2d"),
-        line = el.lastElementChild,
-        t = line.firstChild,
-        r = document.createRange(),
-        i = t.data.lastIndexOf("l"),
-        S = getComputedStyle(line),
-        f = parseFloat(S.fontSize) / 1000;
-      g.font = S.fontWeight + " 1000px " + S.fontFamily;
-      const m = g.measureText("l");
-      r.setStart(t, i);
-      r.setEnd(t, i + 1);
-      const a = r.getBoundingClientRect(),
-        b = el.getBoundingClientRect(),
-        v = this.b.getBoundingClientRect(),
-        x = a.left + ((m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) * f,
-        y = a.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2) * f;
-      this.eye = [
-        x - b.left,
-        y - b.top,
-        v.left + w / 2 - x,
-        v.top + h / 2 - y,
+    const key = open + "," + tint;
+    if (this.drawn === key) return;
+    this.drawn = key;
+    const g = c.getContext("2d"),
+      { x, y, dx, dy, full, font, glyphs } = this.eye,
+      k = Math.exp(Math.log(full) * open * open * (1.5 - 0.5 * open)),
+      m = ease(clamp(open / 0.6)),
+      words = () => glyphs.forEach(([ch, gx, gy]) => g.fillText(ch, gx, gy));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = "copy";
+    g.fillStyle = "#030d0a";
+    g.fillRect(0, 0, c.width, c.height);
+    g.setTransform(D * k, 0, 0, D * k, D * (x * (1 - k) + dx * m), D * (y * (1 - k) + dy * m));
+    g.font = font;
+    g.globalCompositeOperation = "destination-out";
+    words();
+    if (tint > 0) {
+      g.globalCompositeOperation = "source-over";
+      g.globalAlpha = tint;
+      g.fillStyle = "#dce9e2";
+      words();
+      g.globalAlpha = 1;
+    }
+    this.sh.style.opacity = 0; // the real text stays for screen readers and search
+  }
+  // where the browser set each letter, and the way in through the last l
+  measure(w, h) {
+    const v = this.b.getBoundingClientRect(),
+      r = document.createRange(),
+      S = getComputedStyle(this.w.lastElementChild),
+      px = parseFloat(S.fontSize),
+      f = px / 1000,
+      g = document.createElement("canvas").getContext("2d"),
+      glyphs = [];
+    g.font = S.fontWeight + " 1000px " + S.fontFamily;
+    const m = g.measureText("l"),
+      up = m.fontBoundingBoxAscent * f;
+    let at;
+    for (const line of this.w.children) {
+      const t = line.firstChild;
+      for (let i = 0; i < t.data.length; i++) {
+        r.setStart(t, i);
+        r.setEnd(t, i + 1);
+        const a = r.getBoundingClientRect(),
+          one = [t.data[i], a.left - v.left, a.top - v.top + up];
+        glyphs.push(one);
+        if (t.data[i] === "l") at = one;
+      }
+    }
+    const x = at[1] + ((m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) * f,
+      y = at[2] - (m.actualBoundingBoxAscent / 2) * f;
+    this.eye = {
+      x,
+      y,
+      dx: w / 2 - x,
+      dy: h / 2 - y,
+      full:
         1.12 *
-          Math.max(
-            w / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) * f),
-            h / (m.actualBoundingBoxAscent * f),
-          ),
-      ];
-      this.wide = w + "x" + h;
-    }
-    const [x, y, dx, dy, full] = this.eye,
-      k = open * open * (1.5 - 0.5 * open),
-      c = ease(clamp(open / 0.6));
-    el.style.transformOrigin = x + "px " + y + "px";
-    el.style.transform =
-      "translate(" +
-      (dx * c).toFixed(2) +
-      "px," +
-      (dy * c).toFixed(2) +
-      "px) scale(" +
-      Math.exp(Math.log(full) * k).toFixed(4) +
-      ")";
+        Math.max(
+          w / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) * f),
+          h / (m.actualBoundingBoxAscent * f),
+        ),
+      font: S.fontWeight + " " + px + "px " + S.fontFamily,
+      glyphs,
+    };
   }
   // left of the line nothing is told; on the thread, the one number that crosses
   point(w, h, B, late) {
@@ -874,10 +901,9 @@ export class Standing extends Component {
     put("cv", "c");
     put("box", "b");
     put("sec", "s");
-    put("sheet", "wb");
-    put("edge", "ed");
+    put("sheet", "sh");
+    put("cutout", "ct");
     put("wd", "w");
-    put("tint", "tn");
     put("fa", "f1");
     put("fb", "f2");
     put("ln", "l");
@@ -896,7 +922,6 @@ export class Standing extends Component {
           <div className="wp" ref={v.box}>
             <canvas ref={v.cv} aria-hidden="true"></canvas>
             <div className="wf">
-              <i className="w0" ref={v.tint}></i>
               <div className="w1" ref={v.sheet}>
                 <div className="in" ref={v.wd}>
                   <p>Free to join.</p>
@@ -904,7 +929,7 @@ export class Standing extends Component {
                   <p>Judged on skill.</p>
                 </div>
               </div>
-              <i className="w2" ref={v.edge}></i>
+              <canvas ref={v.cutout} aria-hidden="true"></canvas>
               <div className="w3 in" ref={v.fa}>
                 <h2>What it takes to join.</h2>
                 <div className="wn">
