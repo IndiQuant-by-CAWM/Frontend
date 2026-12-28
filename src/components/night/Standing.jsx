@@ -764,7 +764,7 @@ export class Standing extends Component {
       late = ease(clamp((p - 0.78) / 0.1));
     this.silk(w, h, pull);
     // with motion on, the sheet goes only once the letter has filled the screen and none of it is in sight
-    this.cut(calm ? 0 : open, 1 - clamp(open * 1.3), w, h);
+    this.cut(calm ? 0 : open, 1 - clamp(open * 4), w, h);
     this.ct.style.opacity = 1 - ease(calm ? open : open < 1 ? 0 : 1);
     this.f1.style.opacity = 1 - clamp(open * 4);
     this.f1.style.pointerEvents = open < 0.2 ? "auto" : "none";
