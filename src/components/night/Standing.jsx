@@ -822,9 +822,19 @@ export class Standing extends Component {
       f = px / 1000,
       g = document.createElement("canvas").getContext("2d"),
       glyphs = [];
+    g.canvas.width = 1000;
+    g.canvas.height = 1;
     g.font = S.fontWeight + " 1000px " + S.fontFamily;
+    // the stem of the l is read from drawn pixels: Safari's text metrics count the space around it too
+    g.fillText("l", 0, 300);
+    const ink = [];
+    g.getImageData(0, 0, 1000, 1).data.forEach(
+      (a, i) => i % 4 === 3 && a > 127 && ink.push(i >> 2),
+    );
     const m = g.measureText("l"),
-      up = m.fontBoundingBoxAscent * f;
+      up = m.fontBoundingBoxAscent * f,
+      left = ink.length ? ink[0] : 0,
+      right = ink.length ? ink[ink.length - 1] + 1 : m.width;
     let at;
     for (const line of this.w.children) {
       const t = line.firstChild;
@@ -837,19 +847,14 @@ export class Standing extends Component {
         if (t.data[i] === "l") at = one;
       }
     }
-    const x = at[1] + ((m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) * f,
+    const x = at[1] + ((left + right) / 2) * f,
       y = at[2] - (m.actualBoundingBoxAscent / 2) * f;
     this.eye = {
       x,
       y,
       dx: w / 2 - x,
       dy: h / 2 - y,
-      full:
-        1.12 *
-        Math.max(
-          w / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) * f),
-          h / (m.actualBoundingBoxAscent * f),
-        ),
+      full: 1.12 * Math.max(w / ((right - left) * f), h / (m.actualBoundingBoxAscent * f)),
       font: S.fontWeight + " " + px + "px " + S.fontFamily,
       glyphs,
     };
