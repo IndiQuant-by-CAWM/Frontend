@@ -7,7 +7,8 @@ export const Route = createFileRoute("/investors")({
   head: () =>
     pageHead({
       path: "/investors",
-      title: "Investors: IndiQuant",
+      name: "Investors",
+      title: "Investors: a signal aggregator for Indian equities | IndiQuant",
       description:
         "How many independent models become one signal, where IndiQuant stands today, and who to write to.",
     }),

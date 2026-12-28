@@ -30,8 +30,8 @@ export function About() {
                 <p>Scores come with standard errors.</p>
               </div>
               <div>
-                <h3>Anonymised by default</h3>
-                <p>No tickers, no company names, no market timestamps.</p>
+                <h3>No names shown</h3>
+                <p>Contributors see no tickers and no company names.</p>
               </div>
               <div>
                 <h3>One market</h3>

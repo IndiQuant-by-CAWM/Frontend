@@ -7,9 +7,9 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       path: "/",
-      title: "IndiQuant: one signal from many independent models",
+      title: "IndiQuant: a quant research tournament for Indian equities",
       description:
-        "IndiQuant combines independent models of Indian equities into one signal for financial firms. Researchers work on anonymised NSE data and every model is scored on what the market did.",
+        "IndiQuant combines independent models of Indian equities into one signal for financial firms. Every model is scored on what the market did next.",
     }),
   component: Home,
 });

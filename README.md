@@ -40,6 +40,26 @@ lists every prerendered page that is not `noindex` — a broken link or a missin
 build rather than shipping quietly. Run it locally before pushing anything that adds a
 route or a file under `public/`.
 
+## Layout
+
+```
+src/routes/            one file per address; the head tags live here
+src/components/night/  the pages and their graphics
+src/lib/               facts used in more than one place (schedule, entities, links, head tags)
+public/                served as is: icons, social card, robots.txt, CNAME, 404 page
+scripts/               the sitemap writer
+archive/               the 2025 static site, kept for reference; not built or served
+```
+
+## Search
+
+- Each indexable route passes `pageHead()` a path, breadcrumb name, title and description.
+  It returns the canonical link, social tags and breadcrumb data.
+- `__root.tsx` holds the Organization and WebSite data.
+- The sitemap is written from the built pages, so a new route appears in it on its own.
+  Forwarding pages are `noindex` and stay out.
+- `google49b33b7b3350f08c.html` proves ownership to Google Search Console. Do not remove it.
+
 ## Conventions
 
 - **External links** always use `target="_blank" rel="noopener noreferrer"`.

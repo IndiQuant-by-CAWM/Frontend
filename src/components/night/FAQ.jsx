@@ -19,9 +19,10 @@ export function FAQ() {
                 <details open>
                   <summary>What is IndiQuant?</summary>
                   <p>
-                    A research platform for Indian equities. Contributors build models on anonymised
-                    NSE data, each submission is scored on what the market did, and the signals that
-                    hold up are combined into one. It is evaluated on paper; nothing is traded live.
+                    A research platform for Indian equities. Contributors build models on NSE data
+                    with no tickers shown, each submission is scored on what the market did, and the
+                    signals that hold up are combined into one. It is evaluated on paper; nothing is
+                    traded live.
                   </p>
                 </details>
                 <details>

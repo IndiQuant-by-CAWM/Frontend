@@ -7,7 +7,8 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
       path: "/contact",
-      title: "Contact: IndiQuant",
+      name: "Contact",
+      title: "Contact IndiQuant",
       description:
         "Write to IndiQuant at office@indiquantresearch.in. Registered office in Newark, Delaware; India office in Navi Mumbai.",
     }),

@@ -3343,15 +3343,6 @@ html body {
 .q .ivm li p {
   margin-top: 10px;
 }
-.q .ivm li:nth-child(n + 3) b,
-.q .ivm li:nth-child(n + 3) h3 {
-  color: #aebfb7;
-}
-.q .ivm li:nth-child(n + 3) h3 {
-  font-size: 18px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .q .ivo {
   padding: 190px var(--m) 90px;
   position: relative;

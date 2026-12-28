@@ -26,11 +26,14 @@ export function absoluteUrl(path: string): string {
 
 export function pageHead({
   path,
+  name,
   title,
   description,
   noindex = false,
 }: {
   path: string;
+  /** The page's name in the breadcrumb trail search engines show. Omit on the home page. */
+  name?: string;
   title: string;
   description: string;
   noindex?: boolean;
@@ -48,5 +51,17 @@ export function pageHead({
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
   );
-  return { meta, links: [{ rel: "canonical", href: url }] };
+  const crumbs = name && {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
+  };
+  return {
+    meta,
+    links: [{ rel: "canonical", href: url }],
+    scripts: crumbs ? [{ type: "application/ld+json", children: JSON.stringify(crumbs) }] : [],
+  };
 }

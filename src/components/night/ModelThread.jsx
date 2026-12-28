@@ -870,7 +870,7 @@ export class ModelThread extends Component {
               <li>
                 <h3>Download the round</h3>
                 <b>From 19:00 IST the evening before</b>
-                <p>Anonymised names and their features.</p>
+                <p>Coded names and their features.</p>
               </li>
               <li>
                 <h3>Submit</h3>

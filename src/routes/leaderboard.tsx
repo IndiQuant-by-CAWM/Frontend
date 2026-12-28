@@ -7,7 +7,8 @@ export const Route = createFileRoute("/leaderboard")({
   head: () =>
     pageHead({
       path: "/leaderboard",
-      title: "Rankings: IndiQuant",
+      name: "Rankings",
+      title: "How models are ranked | IndiQuant",
       description:
         "How IndiQuant ranks models: by the evidence in their whole scored record, once a model has 20 resolved rounds.",
     }),

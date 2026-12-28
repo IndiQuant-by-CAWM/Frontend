@@ -15,7 +15,7 @@ const CASES = [
     "One row for every name",
     "08:41 IST",
     "Accepted",
-    "Up to 10 attempts per model, per round. The last accepted file is the one that counts.",
+    "Upload again until the round closes. The last accepted file is the one that counts.",
   ],
   [
     "Leave a name out",

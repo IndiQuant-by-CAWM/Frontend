@@ -398,9 +398,10 @@ export class SignalPath extends Component {
       y6 = end(this.ol),
       ms = [...this.ms.children],
       mY = ms.map(y),
-      mX = ms.map(x),
       textL = x(this.ol),
       m = big ? Math.max(40, W / 2 - 640) : 18,
+      // The line thins at four points; only the first two carry a milestone.
+      mX = [0, 0.34, 0.6, 0.8].map((f, i) => (ms[i] ? x(ms[i]) : m + (W - 2 * m) * f)),
       xa = big ? m + 4 : 18,
       xb = big ? textL - 76 : textL - 22,
       xc = (xa + xb) / 2,
@@ -705,7 +706,7 @@ export class SignalPath extends Component {
             <ol ref={v.ol}>
               <li>
                 <h3>Many models</h3>
-                <p>Everyone predicts the same anonymised names, every session.</p>
+                <p>Everyone predicts the same coded names, every session.</p>
               </li>
               <li>
                 <h3>Scored first</h3>
@@ -730,21 +731,13 @@ export class SignalPath extends Component {
             <ol className="ivm" ref={v.ms}>
               <li>
                 <b>Now</b>
-                <h3>The full pipeline, every session</h3>
-                <p>One Core round each NSE session. The paper book rebalances weekly.</p>
+                <h3>The full pipeline, built</h3>
+                <p>Core rounds, scoring, the combined signal and a paper book.</p>
               </li>
               <li>
                 <b>Next</b>
                 <h3>Paper evaluation of the signal</h3>
                 <p>Tracked on paper, with no capital at risk.</p>
-              </li>
-              <li>
-                <b>Then</b>
-                <h3>[Next milestone, to confirm]</h3>
-              </li>
-              <li>
-                <b>Later</b>
-                <h3>[Later milestone, to confirm]</h3>
               </li>
             </ol>
           </div>

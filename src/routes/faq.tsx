@@ -7,7 +7,8 @@ export const Route = createFileRoute("/faq")({
   head: () =>
     pageHead({
       path: "/faq",
-      title: "FAQ: IndiQuant",
+      name: "FAQ",
+      title: "FAQ: joining, scoring and grants | IndiQuant",
       description:
         "Plain answers about IndiQuant: joining, rounds, scoring, ownership of your work, and research grants.",
     }),
