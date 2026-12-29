@@ -120,10 +120,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap",
-      },
       { rel: "stylesheet", href: nightCss },
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -142,11 +138,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/**
+ * The font's stylesheet is added by script because a plain link holds back the first paint:
+ * on a network where Google Fonts hangs, the page stayed blank.
+ */
+const FONT = `var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap";document.head.appendChild(l)`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: FONT }} />
       </head>
       <body>
         <a className="skip" href="#content">

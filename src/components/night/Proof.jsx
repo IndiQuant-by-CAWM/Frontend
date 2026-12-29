@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { TOO_SLOW, giveUp, openGl, smooth } from "./gl";
 
 const rng = (s) => () => {
   s = (s + 0x6d2b79f5) | 0;
@@ -242,7 +243,7 @@ class Film {
   // the browser can refuse or take back the graphics context (busy machine, sleep, too many tabs), so the film asks again until it has one
   open() {
     const cv = this.cv,
-      g = (this.g = cv.getContext("webgl2", {
+      g = (this.g = openGl(cv, {
         antialias: false,
         alpha: false,
         powerPreference: "high-performance",
@@ -273,7 +274,7 @@ class Film {
       try {
         this.setup();
       } catch (e) {
-        if (!g.isContextLost()) throw e;
+        if (!g.isContextLost()) console.error(e);
         this.dead = true;
       }
   }
@@ -604,6 +605,14 @@ class Film {
   }
   // step down if the machine cannot keep up; step back if that did not help, since the screen itself may run at 30 Hz
   pace(dt) {
+    this.crawl = smooth(this.crawl, dt);
+    if (this.crawl > TOO_SLOW) {
+      if (this.level > 2) return giveUp(this);
+      this.set(3);
+      this.crawl = 0;
+      this.done = true;
+      return;
+    }
     if (dt > 0.1 || this.done) return;
     this.slow = this.slow * 0.92 + dt * 0.08;
     this.wait = (this.wait || 0) + 1;
@@ -765,7 +774,7 @@ export class Proof extends Component {
       if (!calm) this.raf = requestAnimationFrame(this.tick);
       return;
     }
-    this.film.pace(gap);
+    if (!calm && !this.film.dead) this.film.pace(gap);
     const A = this.s.getBoundingClientRect(),
       B = this.b.getBoundingClientRect(),
       run = A.height - B.height,

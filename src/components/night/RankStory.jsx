@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { TOO_SLOW, giveUp, openGl, smooth } from "./gl";
 import { css } from "./css";
 import { PageHero } from "./PageHero";
 
@@ -188,7 +189,7 @@ class Strands {
   // the browser can refuse or take back the graphics context, so ask again until there is one
   open() {
     const cv = this.cv;
-    this.g = cv.getContext("webgl2", {
+    this.g = openGl(cv, {
       antialias: false,
       alpha: true,
       preserveDrawingBuffer: true,
@@ -213,7 +214,7 @@ class Strands {
       try {
         this.setup();
       } catch (e) {
-        if (!g.isContextLost()) throw e;
+        if (!g.isContextLost()) console.error(e);
         this.dead = true;
       }
   }
@@ -431,6 +432,13 @@ class Strands {
     return !g.isContextLost();
   }
   pace(dt) {
+    this.crawl = smooth(this.crawl, dt);
+    if (this.crawl > TOO_SLOW) {
+      if (this.level > 1) return giveUp(this);
+      this.level = 2;
+      this.crawl = 0;
+      return;
+    }
     if (dt > 0.1 || this.level > 1) return;
     this.slow = this.slow * 0.94 + dt * 0.06;
     this.w8 = (this.w8 || 0) + 1;
@@ -728,7 +736,7 @@ export class RankStory extends Component {
       calm = CALM(),
       dt = Math.min(0.05, gap);
     this.last = now;
-    this.film.pace(gap);
+    if (!calm && !this.film.dead) this.film.pace(gap);
     if (!calm) {
       this.T += dt;
       const k = 1 - Math.exp(-dt * 2.5);
