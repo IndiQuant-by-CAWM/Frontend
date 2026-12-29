@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { TOO_SLOW, giveUp, openGl, smooth } from "./gl";
 import { PageHero } from "./PageHero";
 
 // One round as a river of threads. Each thread is one example name; its place across the river is its rank.
@@ -247,7 +248,7 @@ class Loom {
   // the browser can refuse or take back the graphics context, so ask again until there is one
   open() {
     const cv = this.cv;
-    this.g = cv.getContext("webgl2", {
+    this.g = openGl(cv, {
       antialias: false,
       alpha: true,
       preserveDrawingBuffer: true,
@@ -272,7 +273,7 @@ class Loom {
       try {
         this.setup();
       } catch (e) {
-        if (!g.isContextLost()) throw e;
+        if (!g.isContextLost()) console.error(e);
         this.dead = true;
       }
   }
@@ -483,6 +484,13 @@ class Loom {
     return !g.isContextLost();
   }
   pace(dt) {
+    this.crawl = smooth(this.crawl, dt);
+    if (this.crawl > TOO_SLOW) {
+      if (this.level > 1) return giveUp(this);
+      this.level = 2;
+      this.crawl = 0;
+      return;
+    }
     if (dt > 0.1 || this.level > 1) return;
     this.slow = this.slow * 0.94 + dt * 0.06;
     this.w8 = (this.w8 || 0) + 1;
@@ -814,7 +822,7 @@ export class RoundStory extends Component {
     const gap = (now - (this.last || now)) / 1000,
       calm = CALM();
     this.last = now;
-    this.loom.pace(gap);
+    if (!calm && !this.loom.dead) this.loom.pace(gap);
     if (!calm) this.T += Math.min(0.05, gap);
     const b = this.s.getBoundingClientRect(),
       vh = innerHeight,
