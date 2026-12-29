@@ -129,14 +129,14 @@ void main(){
     float deep = h4*2.-1., near = smoothstep(.90,1.,h4), done = lens.w-n+(h3+h4-1.)*16., wave = .006*sin(x*4.+T*.32+k*2.4)*(1.+deep);
     float y = -.20 + (v-.015)*under + wave; at3 = vec3(n, v, 0.);
     gl_Position = vec4(x, y + (r.x-.5)*.0022, 0., 1.);
-    float mine = 1.-smoothstep(.2,.6,abs(k-floor(sel.x+.5))), head = exp(-max(done,0.)*.32)*smoothstep(-.6,0.,done), size = clamp(px*(.0013+.0007*deep+.0045*near) + head*px*.0022*r.y + mine*sel.z*1.6, 1.2, 16.); gl_PointSize = size; soft = smoothstep(3.,9.,size);
+    float mine = 1.-smoothstep(.2,.6,abs(k-floor(sel.x+.5))), head = exp(-max(done,0.)*.32)*smoothstep(-.6,0.,done), size = clamp(px*(.0013+.0007*deep+.0045*near) + head*px*.0022*r.y + mine*sel.z*.7, 1.2, 16.); gl_PointSize = size; soft = smoothstep(3.,9.,size);
     if (pick > .5) { gl_PointSize = 5.; if (done < 0.) gl_Position = vec4(2.,2.,2.,1.); return; }
     float odds = 1./(1.+exp(-clamp((v-.015)*.03/(se*se), -30., 30.))); // chance that a score here is skill; colour comes only with evidence
-    vec3 teal = vec3(.10,.72,.58), pale = vec3(.62,.74,.68), gold = vec3(1.,.60,.15), c = odds < .5 ? mix(teal, pale, smoothstep(.04,.5,odds)) : mix(pale, gold, smoothstep(.5,.96,odds));
+    vec3 teal = vec3(.10,.72,.58), pale = vec3(.62,.74,.68), gold = vec3(1.,.60,.15), c = odds < .5 ? mix(teal, pale, smoothstep(.04,.5,odds)) : mix(pale, gold, smoothstep(.5,.96,odds)), own = c;
     float run = pow(.5+.5*sin(x*3.2-T*.7+h3*6.2832), 10.), drawn = smoothstep(-1.,10.,done);
     c *= (.34+1.5*run)*(.22+2.4*pow(h2,5.)) + head*(.4+1.7*r.z);
     c = mix(pale*.065*(.4+h2), c*(1.+.5*smoothstep(20.,180.,n)), drawn);
-    c = mix(c, c*.16, sel.z*(1.-mine)) + vec3(1.,.93,.78)*mine*sel.z*1.3*drawn;
+    c = mix(c, c*.45, sel.z*(1.-mine)) + own*mine*sel.z*2.4*drawn; // the open thread glows in its own colour, never white
     float words = mix(smoothstep(-.02,.16,y), smoothstep(.10,-.30,x)*smoothstep(.02,.24,y), lens.z); // the title sits over the upper left
     col = c*gain*(1.-.9*words)*(1.-.45*near)*mix(1.05,2.1,lens.z)*(1.-.35*exp(-pow((odds-.5)*4.,2.))*drawn)*(5.5/(size*size)); return;
   }
@@ -719,13 +719,13 @@ export class Proof extends Component {
   look() {
     const B = this.b.getBoundingClientRect(),
       id = this.cur ? this.film.pick(this.cur[0] - B.left, this.cur[1] - B.top) : -1,
-      q = id < 0 ? null : this.film.where(id),
+      q = id < 0 ? null : this.film.where(id, 9, this.T),
       o = this.o;
     this.aim = q ? 1 : 0;
     o.style.opacity = this.aim;
     if (!q) return;
     this.sel.id = id;
-    this.sel.s = Math.floor(this.film.of[id] / PER);
+    this.sel.s = Math.floor(this.film.key(id) / PER);
     const n = Math.max(1, Math.round(q[0])),
       v = Math.round(q[1] * 1000) / 1000,
       x = this.cur[0] - B.left,
@@ -791,7 +791,7 @@ export class Proof extends Component {
       L = ((R.left - B.left) / w) * 2 - 1,
       E = ((R.right - B.left) / w) * 2 - 1,
       K = h < 520 ? 5 : w < h ? 3.6 : 6.4;
-    this.sel.on = calm ? this.aim || 0 : mix(this.sel.on, this.aim || 0, 1 - Math.exp(-dt * 10));
+    this.sel.on = calm ? this.aim || 0 : mix(this.sel.on, this.aim || 0, 1 - Math.exp(-dt * 4));
     this.film.draw(9, this.T, w, h, [0, 0], front, this.sel, [L, E, K]);
     if (now - (this.looked || 0) > 80 && (this.dirty || this.p !== goal)) {
       this.looked = now;
