@@ -13,9 +13,10 @@ export function Contributors() {
         <ModelThread />
         <ClosingBand
           title="If it scores, it belongs in the signal."
+          body="Questions about taking part? Write to support@indiquantresearch.in."
           cta1Text="Create your account"
-          cta2Text="Talk to us"
-          cta2Href="/contact/"
+          cta2Text="Write to us"
+          cta2Href="mailto:support@indiquantresearch.in"
         />
       </main>
       <Footer tone="film" />

@@ -8,7 +8,7 @@
  */
 export const CONTACT_EMAIL = "office@indiquantresearch.in";
 
-/** The addresses the footer and the contact page list. Each is a live alias. */
+/** The addresses the contact page lists. Each is a live alias. */
 export const CONTACTS = [
   ["General", CONTACT_EMAIL],
   ["Contributors", "support@indiquantresearch.in"],

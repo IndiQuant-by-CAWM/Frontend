@@ -92,7 +92,12 @@ export function FAQ() {
             </section>
           </div>
         </div>
-        <ClosingBand title="Still have a question?" cta1Text="Contact us" cta1Href="/contact/" />
+        <ClosingBand
+          title="Still have a question?"
+          body="Write to support@indiquantresearch.in."
+          cta1Text="Write to us"
+          cta1Href="mailto:support@indiquantresearch.in"
+        />
       </main>
       <Footer tone="film" />
     </div>

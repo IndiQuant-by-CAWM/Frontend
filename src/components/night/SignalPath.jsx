@@ -707,7 +707,7 @@ export class SignalPath extends Component {
             title="A signal aggregator for Indian equities."
             body="We combine independent models into one signal and evaluate it on paper. No client capital is managed."
             cta1Text="Talk to us"
-            cta1Href="/contact/"
+            cta1Href="mailto:investors@indiquantresearch.in"
           />
           <div className="ivs" ref={v.a}>
             <h2>From a prediction to the book.</h2>

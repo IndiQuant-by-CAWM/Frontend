@@ -718,23 +718,9 @@ html body {
   padding-top: 32px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
-.q .z5 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
-}
-.q .z5 > :last-child {
-  grid-column: span 2;
-}
 .q .z2 p {
   line-height: 1.45;
   color: #fff;
-}
-.q .z2 a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: -9px;
 }
 .q .ad > div {
   display: grid;
@@ -748,7 +734,6 @@ html body {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 0;
   color: #fff;
 }
 @container (max-width:380px) {
@@ -756,9 +741,6 @@ html body {
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 8px;
   }
-}
-.q .z5 .ad {
-  margin-top: -4px;
 }
 .q .ct .ad {
   margin-top: 32px;
@@ -812,12 +794,6 @@ html body {
 @container (max-width:600px) {
   .q .zm nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .q .z5 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .q .z5 > :last-child {
-    grid-column: auto;
   }
 }
 .q .ft {
