@@ -13,7 +13,7 @@ export const CONTACT_EMAIL = "office@indiquantresearch.in";
  * /legal/grievance; this site names the officer and links there.
  */
 export const GRIEVANCE_OFFICER = {
-  name: "Diganta Sarkar",
-  role: "Co-Founder & CFO",
+  name: "Raif Mondal",
+  role: "Founder and Chief Executive Officer",
   email: "grievance@indiquantresearch.in",
 } as const;
