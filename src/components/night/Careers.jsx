@@ -36,9 +36,9 @@ export function Careers() {
         </div>
         <ClosingBand
           title="Want to work on this anyway?"
-          body="Write to us. We reply to everyone, including when the answer is no."
+          body="Write to careers@indiquantresearch.in. We reply to everyone, including when the answer is no."
           cta1Text="Write to us"
-          cta1Href="/contact/"
+          cta1Href="mailto:careers@indiquantresearch.in"
         />
       </main>
       <Footer tone="film" />
