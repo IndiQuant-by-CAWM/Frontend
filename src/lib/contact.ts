@@ -15,5 +15,5 @@ export const CONTACT_EMAIL = "office@indiquantresearch.in";
 export const GRIEVANCE_OFFICER = {
   name: "Diganta Sarkar",
   role: "Co-Founder & CFO",
-  email: "digantasarkar@indiquantresearch.in",
+  email: "grievance@indiquantresearch.in",
 } as const;
