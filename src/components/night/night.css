@@ -736,6 +736,33 @@ html body {
   min-height: 44px;
   margin-top: -9px;
 }
+.q .ad > div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+}
+.q .ad dt {
+  color: #b9cdc3;
+}
+.q .ad a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+  color: #fff;
+}
+@container (max-width:380px) {
+  .q .ad > div {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 8px;
+  }
+}
+.q .z5 .ad {
+  margin-top: -4px;
+}
+.q .ct .ad {
+  margin-top: 32px;
+}
 .q .z3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

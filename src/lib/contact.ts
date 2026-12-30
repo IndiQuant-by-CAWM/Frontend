@@ -8,6 +8,15 @@
  */
 export const CONTACT_EMAIL = "office@indiquantresearch.in";
 
+/** The addresses the footer and the contact page list. Each is a live alias. */
+export const CONTACTS = [
+  ["General", CONTACT_EMAIL],
+  ["Contributors", "support@indiquantresearch.in"],
+  ["Investors", "investors@indiquantresearch.in"],
+  ["Careers", "careers@indiquantresearch.in"],
+  ["Press", "press@indiquantresearch.in"],
+] as const;
+
 /**
  * The Grievance Officer. The platform carries the full procedure at
  * /legal/grievance; this site names the officer and links there.

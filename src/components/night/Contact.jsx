@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { Addresses } from "./Addresses";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { PageHero } from "./PageHero";
@@ -53,11 +54,8 @@ export class Contact extends Component {
           <div className="q nt">
             <section className="in sec two">
               <div className="ct">
-                <h2>
-                  office@
-                  <wbr />
-                  indiquantresearch.in
-                </h2>
+                <h2>Who to write to.</h2>
+                <Addresses />
               </div>
               <form className="f">
                 <div className="cg">
