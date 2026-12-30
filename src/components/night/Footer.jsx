@@ -1,5 +1,4 @@
 import { Component } from "react";
-import { Addresses } from "./Addresses";
 
 export class Footer extends Component {
   renderVals() {
@@ -86,15 +85,9 @@ export class Footer extends Component {
                   Newark, Delaware
                 </p>
               </div>
-              <div className="z5">
-                <div>
-                  <h3>India</h3>
-                  <p>Navi Mumbai</p>
-                </div>
-                <div>
-                  <h3>Write to us</h3>
-                  <Addresses />
-                </div>
+              <div>
+                <h3>India</h3>
+                <p>Navi Mumbai</p>
               </div>
             </div>
             <div className="z3">
