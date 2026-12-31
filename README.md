@@ -58,7 +58,7 @@ archive/               the 2025 static site, kept for reference; not built or se
 - `__root.tsx` holds the Organization and WebSite data.
 - The sitemap is written from the built pages, so a new route appears in it on its own.
   Forwarding pages are `noindex` and stay out.
-- `google49b33b7b3350f08c.html` proves ownership to Google Search Console. Do not remove it.
+- Google Search Console ownership is proved by the `google-site-verification` TXT record in DNS, not by a file. Do not remove that record.
 
 ## Conventions
 
