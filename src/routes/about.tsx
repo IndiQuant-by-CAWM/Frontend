@@ -8,9 +8,9 @@ export const Route = createFileRoute("/about")({
     pageHead({
       path: "/about",
       name: "About",
-      title: "About IndiQuant: a fair test for market models",
+      title: "About IndiQuant: many models, one signal",
       description:
-        "Why IndiQuant exists: a fair test for models of Indian equities, whoever built them, combined into one signal.",
+        "Why IndiQuant exists: a fair test for models of Indian equities, whoever built them, combined into one signal for financial firms.",
     }),
   component: About,
 });

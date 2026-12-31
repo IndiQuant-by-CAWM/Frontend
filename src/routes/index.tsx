@@ -7,9 +7,9 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       path: "/",
-      title: "IndiQuant: a quant research tournament for Indian equities",
+      title: "IndiQuant: signal aggregator for Indian equities",
       description:
-        "IndiQuant combines independent models of Indian equities into one signal for financial firms. Every model is scored on what the market did next.",
+        "IndiQuant runs a free quant research tournament for Indian equities and combines the models into one signal. Every model is scored on what the market did next.",
     }),
   component: Home,
 });

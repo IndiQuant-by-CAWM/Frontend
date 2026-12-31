@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       name: "Contact",
       title: "Contact IndiQuant",
       description:
-        "Write to IndiQuant at office@indiquantresearch.in. Registered office in Newark, Delaware; India office in Navi Mumbai.",
+        "Write to IndiQuant about contributing, investing, careers or press. Registered office in Newark, Delaware; India office in Navi Mumbai.",
     }),
   component: () => <Contact />,
 });

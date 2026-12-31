@@ -8,9 +8,9 @@ export const Route = createFileRoute("/leaderboard")({
     pageHead({
       path: "/leaderboard",
       name: "Rankings",
-      title: "How models are ranked | IndiQuant",
+      title: "Rankings: how models earn a place | IndiQuant",
       description:
-        "How IndiQuant ranks models: by the evidence in their whole scored record, once a model has 20 resolved rounds.",
+        "How IndiQuant ranks models: on the evidence in their whole scored record, once a model has 20 resolved rounds.",
     }),
   component: Rankings,
 });

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/how-it-works")({
     pageHead({
       path: "/how-it-works",
       name: "How it works",
-      title: "How the stock-ranking tournament works | IndiQuant",
+      title: "How the quant tournament works, step by step | IndiQuant",
       description:
-        "How a round runs: download the data, rank every name, submit before 09:00 IST, and be scored on what the market does over the next 20 sessions.",
+        "Download the data, rank every name and submit before 09:00 IST. Your model is scored on what the market does over the next 20 sessions.",
     }),
   component: HowItWorks,
 });
