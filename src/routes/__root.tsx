@@ -30,6 +30,7 @@ const STRUCTURED_DATA = [
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon-512.png`,
     email: CONTACT_EMAIL,
+    sameAs: ["https://www.f6s.com/company/indiquant"],
     address: {
       "@type": "PostalAddress",
       streetAddress: HQ.lines[0],
