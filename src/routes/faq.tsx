@@ -8,9 +8,9 @@ export const Route = createFileRoute("/faq")({
     pageHead({
       path: "/faq",
       name: "FAQ",
-      title: "FAQ: joining, scoring and grants | IndiQuant",
+      title: "FAQ: joining, scoring and research grants | IndiQuant",
       description:
-        "Plain answers about IndiQuant: joining, rounds, scoring, ownership of your work, and research grants.",
+        "Plain answers about the IndiQuant tournament: who can join, how rounds and scoring work, who owns your work, and research grants.",
     }),
   component: FAQ,
 });
