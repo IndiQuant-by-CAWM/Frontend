@@ -59,6 +59,7 @@ export class Footer extends Component {
                   <h3>Research</h3>
                   <a href="/how-it-works/">How it works</a>
                   <a href="/contributors/">Contributors</a>
+                  <a href="/learn/">Learn</a>
                   <a href="/leaderboard/">Rankings</a>
                   <a href="/faq/">FAQ</a>
                 </div>

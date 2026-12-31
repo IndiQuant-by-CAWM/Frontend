@@ -11,6 +11,7 @@ export class Header extends Component {
     const list = [
       ["how", "How it works", "/how-it-works/"],
       ["contributors", "Contributors", "/contributors/"],
+      ["learn", "Learn", "/learn/"],
       ["rankings", "Rankings", "/leaderboard/"],
       ["investors", "Investors", "/investors/"],
       ["about", "About", "/about/"],

@@ -22,7 +22,9 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TournamentsIndexRouteImport } from './routes/tournaments/index'
+import { Route as LearnIndexRouteImport } from './routes/learn/index'
 import { Route as TournamentsTournamentIdRouteImport } from './routes/tournaments/$tournamentId'
+import { Route as LearnSlugRouteImport } from './routes/learn/$slug'
 
 const SignUpRoute = SignUpRouteImport.update({
   id: '/sign-up',
@@ -89,9 +91,19 @@ const TournamentsIndexRoute = TournamentsIndexRouteImport.update({
   path: '/tournaments/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TournamentsTournamentIdRoute = TournamentsTournamentIdRouteImport.update({
   id: '/tournaments/$tournamentId',
   path: '/tournaments/$tournamentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSlugRoute = LearnSlugRouteImport.update({
+  id: '/learn/$slug',
+  path: '/learn/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -108,7 +120,9 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/learn/': typeof LearnIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -124,7 +138,9 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/learn': typeof LearnIndexRoute
   '/tournaments': typeof TournamentsIndexRoute
 }
 export interface FileRoutesById {
@@ -141,7 +157,9 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/learn/': typeof LearnIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
 }
 export interface FileRouteTypes {
@@ -159,7 +177,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/sign-in'
     | '/sign-up'
+    | '/learn/$slug'
     | '/tournaments/$tournamentId'
+    | '/learn/'
     | '/tournaments/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -175,7 +195,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/sign-in'
     | '/sign-up'
+    | '/learn/$slug'
     | '/tournaments/$tournamentId'
+    | '/learn'
     | '/tournaments'
   id:
     | '__root__'
@@ -191,7 +213,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/sign-in'
     | '/sign-up'
+    | '/learn/$slug'
     | '/tournaments/$tournamentId'
+    | '/learn/'
     | '/tournaments/'
   fileRoutesById: FileRoutesById
 }
@@ -208,7 +232,9 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
+  LearnSlugRoute: typeof LearnSlugRoute
   TournamentsTournamentIdRoute: typeof TournamentsTournamentIdRoute
+  LearnIndexRoute: typeof LearnIndexRoute
   TournamentsIndexRoute: typeof TournamentsIndexRoute
 }
 
@@ -305,11 +331,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TournamentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tournaments/$tournamentId': {
       id: '/tournaments/$tournamentId'
       path: '/tournaments/$tournamentId'
       fullPath: '/tournaments/$tournamentId'
       preLoaderRoute: typeof TournamentsTournamentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$slug': {
+      id: '/learn/$slug'
+      path: '/learn/$slug'
+      fullPath: '/learn/$slug'
+      preLoaderRoute: typeof LearnSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -328,7 +368,9 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
+  LearnSlugRoute: LearnSlugRoute,
   TournamentsTournamentIdRoute: TournamentsTournamentIdRoute,
+  LearnIndexRoute: LearnIndexRoute,
   TournamentsIndexRoute: TournamentsIndexRoute,
 }
 export const routeTree = rootRouteImport

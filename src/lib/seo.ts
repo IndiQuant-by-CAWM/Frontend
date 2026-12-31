@@ -27,6 +27,7 @@ export function absoluteUrl(path: string): string {
 export function pageHead({
   path,
   name,
+  parent,
   title,
   description,
   noindex = false,
@@ -34,6 +35,8 @@ export function pageHead({
   path: string;
   /** The page's name in the breadcrumb trail search engines show. Omit on the home page. */
   name?: string;
+  /** The page above it, when it is not the home page. */
+  parent?: { name: string; path: string };
   title: string;
   description: string;
   noindex?: boolean;
@@ -56,7 +59,10 @@ export function pageHead({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name, item: url },
+      ...(parent
+        ? [{ "@type": "ListItem", position: 2, name: parent.name, item: absoluteUrl(parent.path) }]
+        : []),
+      { "@type": "ListItem", position: parent ? 3 : 2, name, item: url },
     ],
   };
   return {
