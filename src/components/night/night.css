@@ -1526,7 +1526,8 @@ html body {
   justify-content: space-between;
   padding-top: 0;
   padding-bottom: 0;
-  padding-left: calc(46% + 48px);
+  /* measured from the screen, where the thread is drawn; .in is centred at 1360px, so its own margin comes off */
+  padding-left: calc(46cqw + 48px - max(0px, 50cqw - 680px));
 }
 .q .ph.line .phi > * {
   flex: 1 1 0;
