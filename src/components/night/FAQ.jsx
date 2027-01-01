@@ -26,6 +26,13 @@ export function FAQ() {
                   </p>
                 </details>
                 <details>
+                  <summary>How is it different from Numerai?</summary>
+                  <p>
+                    The idea is similar. We cover Indian stocks only, and there is no token to
+                    stake. <a href="/numerai-alternative-india/">See the two side by side</a>.
+                  </p>
+                </details>
+                <details>
                   <summary>Why Indian equities?</summary>
                   <p>
                     It is the market the team knows best, and Indian trading costs are built into

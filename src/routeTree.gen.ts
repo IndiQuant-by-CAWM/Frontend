@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as NumeraiAlternativeIndiaRouteImport } from './routes/numerai-alternative-india'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -34,6 +35,11 @@ const SignUpRoute = SignUpRouteImport.update({
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NumeraiAlternativeIndiaRoute = NumeraiAlternativeIndiaRouteImport.update({
+  id: '/numerai-alternative-india',
+  path: '/numerai-alternative-india',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeaderboardRoute = LeaderboardRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
+  '/numerai-alternative-india': typeof NumeraiAlternativeIndiaRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
+  '/numerai-alternative-india': typeof NumeraiAlternativeIndiaRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/investors': typeof InvestorsRoute
   '/leaderboard': typeof LeaderboardRoute
+  '/numerai-alternative-india': typeof NumeraiAlternativeIndiaRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/investors'
     | '/leaderboard'
+    | '/numerai-alternative-india'
     | '/sign-in'
     | '/sign-up'
     | '/learn/$slug'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/investors'
     | '/leaderboard'
+    | '/numerai-alternative-india'
     | '/sign-in'
     | '/sign-up'
     | '/learn/$slug'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/investors'
     | '/leaderboard'
+    | '/numerai-alternative-india'
     | '/sign-in'
     | '/sign-up'
     | '/learn/$slug'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   InvestorsRoute: typeof InvestorsRoute
   LeaderboardRoute: typeof LeaderboardRoute
+  NumeraiAlternativeIndiaRoute: typeof NumeraiAlternativeIndiaRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
   LearnSlugRoute: typeof LearnSlugRoute
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/numerai-alternative-india': {
+      id: '/numerai-alternative-india'
+      path: '/numerai-alternative-india'
+      fullPath: '/numerai-alternative-india'
+      preLoaderRoute: typeof NumeraiAlternativeIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leaderboard': {
@@ -366,6 +386,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   InvestorsRoute: InvestorsRoute,
   LeaderboardRoute: LeaderboardRoute,
+  NumeraiAlternativeIndiaRoute: NumeraiAlternativeIndiaRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
   LearnSlugRoute: LearnSlugRoute,

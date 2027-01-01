@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { NAMES, SLOPE } from "./learnDemo";
+import { land } from "./land";
 import { TOO_SLOW, giveUp, openGl, smooth } from "./gl";
 
 // One field of light. Each shape is the idea it stands beside, drawn from the same grains. A page compiles only the
@@ -53,10 +54,14 @@ const SHAPES = {
   22: `vec3 c3 = rnd(uint(gl_VertexID),41u); float c = floor(c3.x*3.), b = c < .5 ? .17 : c < 1.5 ? .066 : .03, cap = step(c3.z,.34); au = c*.5; lu = mix(.4+.5*r.x,1.25,cap); return vec3((c-1.)*.72+(r.y-.5)*.3, -.55+(cap > .5 ? .95+gs(rnd(uint(gl_VertexID),67u))*b : .9*r.x), (r.z-.5)*.08);`,
   // a steady feature and one that flips
   23: `bool flip = id < 80u; au = flip ? 1. : 0.; lu = 1.15; return vec3(X, (flip ? .62-1.15*smoothstep(-.25,.6,X) : .20+.03*sin(X*2.+T*.1))+n*.017+.012*sin(X*6.+h.y*20.+T*.2), (h.z-.5)*.3)+j;`,
+  // the globe, India lit (prm: closing in on India)
+  24: `bool near = h.y < .5; vec3 q0; float on = 0.; const vec2 IN = vec2(1.379,.358); for (int i = 0; i < 9 && on < .5; i++) { vec3 c = rnd(id*7919u+uint(gl_VertexID), 61u+uint(i)); vec2 ll; if (near) { float a = sqrt(-2.*log(max(c.x,1e-4)))*.15, b = 6.2831853*c.y; ll = IN+vec2(cos(b)/cos(IN.y), sin(b))*a; } else ll = vec2(c.x*6.2831853-3.1415927, asin(c.y*2.-1.)); on = step(.5, textureLod(earth, vec2(ll.x/6.2831853+.5, .5-ll.y/3.1415927), 0.).r); q0 = vec3(cos(ll.y)*sin(ll.x), sin(ll.y), cos(ll.y)*cos(ll.x)); } float sea = 1.-on; vec3 ci = vec3(cos(IN.y)*sin(IN.x), sin(IN.y), cos(IN.y)*cos(IN.x)); float away = acos(clamp(dot(q0,ci),-1.,1.)); au = on*exp(-pow(away/.185,3.2)); float z = prm*prm*(3.-2.*prm), la = -IN.x+(1.-z)*(.24+.16*sin(T*.05)), ti = IN.y*mix(.75,1.,z); q0.xz = vec2(q0.x*cos(la)+q0.z*sin(la), q0.z*cos(la)-q0.x*sin(la)); q0.yz = vec2(q0.y*cos(ti)-q0.z*sin(ti), q0.z*cos(ti)+q0.y*sin(ti)); float R = .98*pow(3.9,z), rim = pow(1.-abs(q0.z),2.5); lu = q0.z > 0. ? mix(on*(.75+.5*r.x), .10+.55*rim, sea)*(near ? mix(.15, 1.25, z) : 1.) : .05*(1.-z); lu *= mix(1., mix(.5,1.6,au), on); return vec3(q0.xy*R, q0.z*R-R*z)+j*.5;`,
+  // many models becoming one signal
+  25: `float b = floor(s*13.), t = smoothstep(-1.35,1.05,X+(h.x-.5)*.25), y0 = (b-6.)*.148, wob = sin(X*1.5+b*2.1+T*.12)*.05*(1.-t); au = smoothstep(.35,.95,t); lu = mix(.75,1.5,t); return vec3(X, mix(y0, 0., t)+wob+n*mix(.017,.040,t), (h.z-.5)*mix(.9,.12,t)+sin(b)*.2*(1.-t))+j;`,
 };
 const CALM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vert = (shapes) => `#version 300 es
-precision highp float; precision highp int; out vec3 col; out float soft; uniform sampler2D nm; uniform vec2 res, mid, fade, ptr; uniform float edge, unit, q, gain, T, m, prm; uniform int A, B;
+precision highp float; precision highp int; out vec3 col; out float soft; uniform sampler2D nm, earth; uniform vec2 res, mid, fade, ptr; uniform float edge, unit, q, gain, T, m, prm; uniform int A, B;
 uvec3 pcg(uvec3 v){ v = v*1664525u+1013904223u; v.x += v.y*v.z; v.y += v.z*v.x; v.z += v.x*v.y; v ^= v>>16u; v.x += v.y*v.z; v.y += v.z*v.x; v.z += v.x*v.y; return v; }
 vec3 rnd(uint a, uint b){ return vec3(pcg(uvec3(a,b,7u)))/4294967295.; }
 float gs(vec3 r){ return clamp(sqrt(-2.*log(max(r.x,1e-5)))*cos(6.2831853*r.y), -2.4, 2.4); }
@@ -90,6 +95,7 @@ class Field {
   constructor(cv, shapes) {
     this.cv = cv;
     this.vs = vert(shapes);
+    this.globe = shapes.includes(24);
     this.level = 0;
     this.slow = 0;
     const g = (this.g = openGl(cv, { antialias: false, alpha: true, preserveDrawingBuffer: true }));
@@ -132,6 +138,12 @@ class Field {
     );
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST);
+    if (!this.globe) return;
+    this.earth = g.createTexture();
+    g.bindTexture(g.TEXTURE_2D, this.earth);
+    g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, land());
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
   }
   prog(v, f) {
     const g = this.g,
@@ -209,6 +221,11 @@ class Field {
     g.bindTexture(g.TEXTURE_2D, this.nm);
     const u = this.pt.u;
     g.uniform1i(u.nm, 0);
+    if (this.globe) {
+      g.activeTexture(g.TEXTURE2);
+      g.bindTexture(g.TEXTURE_2D, this.earth);
+      g.uniform1i(u.earth, 2);
+    }
     for (const v of views) {
       g.viewport(0, Math.round((h - v.y - v.h) * q), X, Math.round(v.h * q));
       g.uniform2f(u.res, w, v.h);
